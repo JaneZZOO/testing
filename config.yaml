@@ -1,0 +1,41 @@
+# tc_refresh/config.yaml
+# Test Case Refresh Tool - Configuration
+
+fs:
+  paths:
+    - "./specs/functional_spec.xlsx"
+  type: "auto"  # auto | excel | csv | word | pdf
+
+test_cases:
+  paths:
+    - "./cases/existing_cases.xlsx"
+  type: "auto"
+
+guidelines:
+  path: "C:/AI/guideline/func_design_skill.md"
+
+output:
+  dir: "./output"
+  cases_file: "refreshed_cases.xlsx"
+  report_file: "coverage_report.md"
+
+llm:
+  backend: "ollama"          # ollama | lmstudio
+  base_url: "http://localhost:11434"
+  model: "qwen2.5:14b"
+  temperature: 0.3
+  max_tokens: 4096
+
+matching:
+  similarity_threshold: 0.7
+  chunk_size: 10
+
+generation:
+  max_cases_per_gap: 5
+  design_methods:
+    - "equivalence_partitioning"
+    - "boundary_value"
+    - "scenario"
+    - "state_transition"
+
+dry_run: false
